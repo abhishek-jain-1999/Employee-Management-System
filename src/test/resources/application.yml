@@ -1,0 +1,36 @@
+spring:
+  main:
+    lazy-initialization: true
+
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  # Disable RabbitMQ for tests
+  rabbitmq:
+    listener:
+      simple:
+        auto-startup: false
+    template:
+      default-receive-queue: false
+
+  # Redis configuration for tests (using mock or embedded if needed, or disabled)
+  data:
+    redis:
+      repositories:
+        enabled: false
+
+notification:
+  email:
+    enabled: true

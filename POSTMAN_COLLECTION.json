@@ -1,0 +1,623 @@
+{
+  "info": {
+    "name": "Employee Management System API",
+    "description": "Complete API collection for EMS with authentication and test data. Import this collection into Postman to test all endpoints.\n\n**Default Credentials:**\n- Admin: admin / admin123\n- User: user / user123\n\n**Base URL:** http://localhost:8080",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "12345678"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "admin",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "admin123",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "adminUsername",
+      "value": "admin",
+      "type": "string"
+    },
+    {
+      "key": "adminPassword",
+      "value": "admin123",
+      "type": "string"
+    },
+    {
+      "key": "userUsername",
+      "value": "user",
+      "type": "string"
+    },
+    {
+      "key": "userPassword",
+      "value": "user123",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Employee Management",
+      "item": [
+        {
+          "name": "List All Employees (Paginated)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/employees?page=0&size=10&sortBy=fullName&direction=ASC",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "employees"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0",
+                  "description": "Page number (0-indexed)"
+                },
+                {
+                  "key": "size",
+                  "value": "10",
+                  "description": "Number of items per page"
+                },
+                {
+                  "key": "sortBy",
+                  "value": "fullName",
+                  "description": "Field to sort by (fullName, email, joiningDate, department)"
+                },
+                {
+                  "key": "direction",
+                  "value": "ASC",
+                  "description": "Sort direction (ASC or DESC)"
+                }
+              ]
+            },
+            "description": "Retrieve all active employees with pagination and sorting. Requires ADMIN role."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Employee by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/employees/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "employees", "1"]
+            },
+            "description": "Retrieve a single employee by ID. Requires authentication."
+          },
+          "response": []
+        },
+        {
+          "name": "Create Employee",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Alice Johnson\",\n  \"email\": \"alice.johnson@example.com\",\n  \"departmentId\": 1,\n  \"salary\": 90000.00,\n  \"joiningDate\": \"2026-01-17\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/employees",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "employees"]
+            },
+            "description": "Create a new employee. Requires ADMIN role.\n\n**Triggers:** RabbitMQ notification event for new employee."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Employee",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Alice Johnson Updated\",\n  \"email\": \"alice.johnson@example.com\",\n  \"departmentId\": 1,\n  \"salary\": 95000.00,\n  \"joiningDate\": \"2026-01-17\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/employees/3",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "employees", "3"]
+            },
+            "description": "Update an existing employee. Requires ADMIN role.\n\n**Note:** Change employee ID in URL as needed."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Employee (Soft Delete)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/employees/3",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "employees", "3"]
+            },
+            "description": "Soft delete an employee (marks as deleted, doesn't remove from DB). Requires ADMIN role."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Employees by Department",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/departments/1/employees?page=0&size=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "departments", "1", "employees"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Get all employees in a specific department with pagination."
+          },
+          "response": []
+        }
+      ],
+      "description": "Employee CRUD operations with pagination, sorting, and filtering."
+    },
+    {
+      "name": "2. Department Management",
+      "item": [
+        {
+          "name": "List All Departments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/departments",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "departments"]
+            },
+            "description": "Retrieve all active departments. Results are cached in Redis."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Department by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/departments/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "departments", "1"]
+            },
+            "description": "Retrieve a single department by ID."
+          },
+          "response": []
+        },
+        {
+          "name": "Create Department",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Finance\",\n  \"location\": \"Delhi\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/departments",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "departments"]
+            },
+            "description": "Create a new department. Requires ADMIN role."
+          },
+          "response": []
+        }
+      ],
+      "description": "Department management operations."
+    },
+    {
+      "name": "3. Leave Management",
+      "item": [
+        {
+          "name": "Submit Leave Request (as USER)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{userUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{userPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startDate\": \"2026-02-01\",\n  \"endDate\": \"2026-02-05\",\n  \"reason\": \"Family vacation\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/leaves?employeeId=2",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "leaves"],
+              "query": [
+                {
+                  "key": "employeeId",
+                  "value": "2",
+                  "description": "ID of employee submitting leave (user is linked to employee #2)"
+                }
+              ]
+            },
+            "description": "Submit a leave request. Uses USER credentials (user/user123).\n\n**Note:** Dates must be in the future."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Employee Leaves (as USER)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{userUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{userPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/leaves/employee/2",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "leaves", "employee", "2"]
+            },
+            "description": "Get all leave requests for an employee. Uses USER credentials."
+          },
+          "response": []
+        },
+        {
+          "name": "Approve Leave (as ADMIN)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"APPROVED\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/leaves/1/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "leaves", "1", "status"]
+            },
+            "description": "Approve a leave request. Requires ADMIN role.\n\n**Triggers:** RabbitMQ notification event for leave status change."
+          },
+          "response": []
+        },
+        {
+          "name": "Reject Leave (as ADMIN)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"REJECTED\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/leaves/1/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "leaves", "1", "status"]
+            },
+            "description": "Reject a leave request. Requires ADMIN role.\n\n**Triggers:** RabbitMQ notification event for leave status change."
+          },
+          "response": []
+        }
+      ],
+      "description": "Leave request submission and approval workflow."
+    },
+    {
+      "name": "4. Notification System",
+      "item": [
+        {
+          "name": "Get Channel Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/notifications/channels/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "notifications", "channels", "status"]
+            },
+            "description": "Get the status of all notification channels (EMAIL, SMS, PUSH).\n\n**Returns:** Map of channel names to enabled status."
+          },
+          "response": []
+        },
+        {
+          "name": "Test Notification",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/notifications/test?recipient=test@example.com&subject=Test%20Notification&content=Hello%20from%20Postman",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "notifications", "test"],
+              "query": [
+                {
+                  "key": "recipient",
+                  "value": "test@example.com",
+                  "description": "Email address to send test notification"
+                },
+                {
+                  "key": "subject",
+                  "value": "Test Notification",
+                  "description": "Subject line"
+                },
+                {
+                  "key": "content",
+                  "value": "Hello from Postman",
+                  "description": "Message content"
+                }
+              ]
+            },
+            "description": "Send a test notification through all enabled channels. Requires ADMIN role.\n\n**Check logs:** docker-compose logs app | grep 'EMAIL SIMULATION'"
+          },
+          "response": []
+        }
+      ],
+      "description": "Notification system testing and status endpoints."
+    },
+    {
+      "name": "5. Actuator (Monitoring)",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/actuator/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["actuator", "health"]
+            },
+            "description": "Check application health status including database, RabbitMQ, and Redis connections."
+          },
+          "response": []
+        },
+        {
+          "name": "Application Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/actuator/info",
+              "host": ["{{baseUrl}}"],
+              "path": ["actuator", "info"]
+            },
+            "description": "Get application information including name, version, and description."
+          },
+          "response": []
+        },
+        {
+          "name": "Metrics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/actuator/metrics",
+              "host": ["{{baseUrl}}"],
+              "path": ["actuator", "metrics"]
+            },
+            "description": "List all available metrics endpoints."
+          },
+          "response": []
+        }
+      ],
+      "description": "Spring Boot Actuator endpoints for monitoring and health checks."
+    },
+    {
+      "name": "6. Error Scenarios (Testing)",
+      "item": [
+        {
+          "name": "Validation Error - Missing Fields",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"\",\n  \"email\": \"invalid-email\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/employees",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "employees"]
+            },
+            "description": "Test validation error handling. Should return 400 Bad Request with field-level errors."
+          },
+          "response": []
+        },
+        {
+          "name": "Resource Not Found",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/employees/999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "employees", "999"]
+            },
+            "description": "Test 404 Not Found error. Employee with ID 999 doesn't exist."
+          },
+          "response": []
+        },
+        {
+          "name": "Duplicate Email",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Duplicate User\",\n  \"email\": \"john.doe@example.com\",\n  \"departmentId\": 1,\n  \"salary\": 80000,\n  \"joiningDate\": \"2026-01-17\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/employees",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "employees"]
+            },
+            "description": "Test duplicate resource error. Should return 409 Conflict (email john.doe@example.com already exists)."
+          },
+          "response": []
+        },
+        {
+          "name": "Unauthorized Access (USER creating employee)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{userUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{userPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Test User\",\n  \"email\": \"test@test.com\",\n  \"departmentId\": 1,\n  \"salary\": 50000,\n  \"joiningDate\": \"2026-01-17\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/employees",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "employees"]
+            },
+            "description": "Test authorization error. USER role cannot create employees. Should return 403 Forbidden."
+          },
+          "response": []
+        }
+      ],
+      "description": "Test error handling and validation scenarios."
+    }
+  ]
+}
